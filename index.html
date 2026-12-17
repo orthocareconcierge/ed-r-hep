@@ -411,11 +411,6 @@ body {
       <div class="prog-pill" id="daily-progress">0 of 0 done today</div>
       <div id="daily-list"></div>
 
-      <!-- SHOULDER SECTION -->
-      <div class="section-label" style="margin-top:28px;">Shoulder, Complete All</div>
-      <div class="card card-gold intro-card"><p id="shoulder-intro"></p></div>
-      <div class="prog-pill" id="shoulder-progress">0 of 0 done today</div>
-      <div id="shoulder-list"></div>
 
       <!-- ROTATION SECTION -->
       <div class="section-label" style="margin-top:28px;">Rotation, Pick 3 to 4 Per Day</div>
@@ -523,49 +518,44 @@ const CLIENT_NAME = 'Ed';
 // --- DAILY SECTION ---------------------------------------------------
 const dailyIntro = 'Do all three of these every day. Checking it off means you did it today. Tap an exercise for cues and video.';
 const dailyExercises = [
-  { name: 'Transversus Abdominis Hold', rx: '5 sec hold · 10 reps · every hour', log: false, video: 'transverse-abdominus.mp4',
-    cues: ['Find your hip bones at the front and hook your fingers just inside them on either side.', 'Gently draw your lower belly inward and feel the muscle pop up under your fingers.', 'Keep breathing normally. Do not hold your breath or tuck the pelvis.', 'This is a low-effort, deep contraction, not a hard brace.'] },
+  { name: 'Transversus Abdominis Hold', rx: '10 reps · in standing and with movement · daily', log: false, video: 'transverse-abdominus.mp4',
+    cues: ['Find the deep lower belly contraction: gently draw your lower belly inward without holding your breath or tucking your pelvis.', 'Do this standing, not just lying down. Set the contraction while you are tall on your feet.', 'Keep that gentle contraction on as you move: while you walk, reach, bend, and go about your day.', 'It is a low-effort, deep hold you can keep on continuously, not a hard brace. Build toward holding it during your other exercises.'] },
   { name: 'Break the Stick', rx: '5 sec hold · 5 reps AM · 5 reps PM', log: false, video: 'break-the-stick.mp4',
     cues: ['Lie on your back with your feet in tabletop, hips and knees at 90/90.', 'Weave a stick between your legs so one leg rests on top of it and the other sits behind it, then hold either end.', 'Keep your low back flat on the floor throughout.', 'Press the top leg up into the stick and the bottom leg down into it, as if trying to break the stick in half, without letting your legs move.'] },
-  { name: 'Snow Angels on Foam Roller', rx: '20 reps · 2 sets · daily', log: false, video: 'chicken-wings.mp4',
-    cues: ['Lie lengthwise along the foam roller with your head and pelvis supported, knees bent and feet flat for stability.', 'Start with your arms down by your sides, palms down.', 'Lift both arms overhead with your elbows by your ears and palms facing up.', 'Slowly cactus the arms by bending the elbows, keeping the backs of your hands and your elbows as close to the floor as possible.', 'Once in the field goal post position, keep the bend in your elbows and draw them down toward your waist, then cycle again from the start.'] }
+  { name: 'Snow Angels on Foam Roller', rx: '20 reps · 2 sets · 1 to 2x daily', log: false, video: 'chicken-wings.mp4',
+    cues: ['Lie lengthwise along the foam roller with your head and pelvis supported, knees bent and feet flat for stability.', 'Start with your arms down by your sides, palms down.', 'Lift both arms overhead with your elbows by your ears and palms facing up.', 'Slowly cactus the arms by bending the elbows, keeping the backs of your hands and your elbows as close to the floor as possible.', 'Once in the field goal post position, keep the bend in your elbows and draw them down toward your waist, then cycle again from the start.'] },
+  { name: 'Posture Openers', rx: '5 sec holds · 5 reps · every hour', log: false, video: 'posture-openers.mp4',
+    cues: ['Stand tall with your arms relaxed by your sides.', 'Rotate your palms outward so they face forward.', 'Squeeze your shoulder blades back and down, then hold for 5 seconds.'] },
+  { name: 'First Rib Mobilization with Strap', rx: '10 reps · 5 sec holds · RIGHT · 1 to 2x daily', log: false, video: 'first-rib-mob.mp4',
+    cues: ['Loop the strap over the top of your right shoulder, close to the base of your neck, so it sits over your first rib.', 'Hold both ends of the strap in your left hand and tuck that hand snugly under your left armpit to anchor it, creating a gentle downward pull on the right first rib.', 'Bring your right arm into the posture opener position: rotate your right palm outward and set your right shoulder blade back and down.', 'Hold, keeping the downward pull steady and easy. No forcing or pinching.'] }
 ];
 
 // --- ROTATION SECTION ------------------------------------------------
 const poolIntro = 'Pick 3 to 4 of these each day and check them off. The list carries over day to day and resets once you have worked through all of them.';
 const poolExercises = [
-  { name: 'Pelvic Tilt', rx: '5 sec holds · 10 reps · as needed to reset', log: false, video: 'pelvic-tilt.mp4',
-    cues: ['Lie on your back with knees bent and feet flat.', 'Gently flatten your low back into the floor by tilting the pelvis, then release.', 'Keep it a small, controlled motion. Use it to reset whenever the back feels stiff.'] },
-  { name: 'PRI Hip Glide with ER', rx: '10 reps per side · daily', log: false, video: 'pri-with-er.mp4',
+  { name: 'PRI Hip Glide with ER', rx: '10 reps per side', log: false, video: 'pri-with-er.mp4',
     cues: ['Lie on your back with your feet in a tabletop position, or 90/90.', 'Keep your feet and knees hip width apart.', 'If needed, place a yoga block or small foam roller between your knees for feedback.', 'Keep your low back flat while you raise one knee toward the ceiling and push the other hip down into the ground.', 'The raised, elevated hip is the one that rotates out: press that raised knee into the block and rotate that same foot outward, while the other hip stays pushed down.', 'Move slowly and with control, alternating each time.'] },
-  { name: 'Sidelying Hip Abduction', rx: '12 to 15 reps · 2 sets · each side', log: true, video: 'sidelying-leg-lift.mp4',
-    cues: ['Lie on your side in a straight line, bottom knee bent for stability.', 'Lift the top leg, leading with the heel and keeping the toes pointed forward.', 'Keep your hips stacked. Do not roll backward as you lift.'] },
   { name: 'Hip Hike', rx: '20 reps per side · 2 sets', log: true, video: '',
-    cues: ['Stand with one leg on a stair or step, the other foot hanging off the side.', 'Lift the foot arch of the stance leg.', 'Let your hanging foot drop slowly toward the floor by dropping the pelvis on that side, but do not bend the knee or hip of the hanging leg.', 'Drive out of the stance leg to lift the hip back up to level.', 'Move slow and controlled. Keep the stance knee tracking over the toes, do not let it drop in.'] },
+    cues: ['Stand with one leg on a stair or step, the other foot hanging off the side.', 'Lift the foot arch of the stance leg.', 'Let your hanging foot drop slowly toward the floor by dropping the pelvis on that side, going as low as you comfortably can. Do not bend the knee or hip of the hanging leg.', 'Then drive out of the stance leg to lift the hip all the way back up and past level, hiking the pelvis up as high as that side hip will take you.', 'Work the full range, low to high, slow and controlled. Keep the stance knee tracking over the toes, do not let it drop in.'] },
   { name: 'Standing Clam', rx: '12 reps per side · 2 sets', log: true, video: '',
     cues: ['Place a looped resistance band just above your knees.', 'Stand with feet shoulder-width apart, knees slightly bent into a squat position.', 'Hinge forward at the hips and stick your bottom back, tuck the pelvis under.', 'Keep one foot planted and rotate one knee outward like a clamshell.', 'Focus on the outside hip doing the work. Keep your pelvis level.', 'Return slowly with control. Switch sides.'] },
   { name: 'Standing Multifidi', rx: '12 to 15 reps per side · 2 sets', log: true, video: '',
-    cues: ['Start in a standing position with a solid surface behind you just below hip height, like a chair or table.', 'Bend your knees so that your bottom is just barely touching the surface, with no weight through the bottom.', 'Tuck your pelvis under and hinge forward at the waist without letting your spine curve.', 'Cross your arms on your chest.', 'Without moving your pelvis from the surface, rotate your upper trunk to open the chest.', 'Do not bend to the side.', 'Pause at the top and slowly return to the starting position.', 'Complete all reps on one side before moving to the other side.'] },
-  { name: 'Bridging', rx: '12 reps · 3 sec hold · 2 sets', log: true, video: '',
-    cues: ['Lie on your back with knees bent and feet flat, hip-width apart.', 'Engage belly button to spine, tilt your pelvis under so your low back is flat on the floor.', 'Press through your heels and lift your hips up, squeezing your glutes at the top. Do not drop the pelvic tilt or core engagement.', 'Drive from the glutes, not the low back. Do not arch.', 'Lower with control. Keep the rib cage down throughout.'] }
-];
-
-// --- SHOULDER SECTION ------------------------------------------------
-const shoulderIntro = 'For your right shoulder and upper arm. Do all of these each day. Keep everything easy and pain-free, and set your shoulder blade back and down before each one.';
-const shoulderExercises = [
-  { name: 'Posture Openers', rx: '5 sec holds · 5 reps · every hour', log: false, video: 'posture-openers.mp4',
-    cues: ['Stand tall with your arms relaxed by your sides.', 'Rotate your palms outward so they face forward.', 'Squeeze your shoulder blades back and down, then hold for 5 seconds.'] },
-  { name: 'First Rib Mobilization with Strap', rx: '15 reps per side · 2 sets daily', log: false, video: 'first-rib-mob.mp4',
-    cues: ['Loop the strap over your shoulder, as close to the base of the neck as possible.', 'Whichever side the strap is on, place that hand behind your back to keep the shoulder blade down.', 'Apply a gentle downward pull as you side-bend and rotate your head away.', 'Keep it easy and rhythmic, with no forcing or pinching.'] },
-  { name: 'ER Pull Outs', rx: '10 reps · 2 sec hold · 2 sets · 2x daily', log: false, video: 'er-pull-outs.mp4',
+    cues: ['Start in a standing position with a solid surface behind you just below hip height, like a chair or table.', 'Bend your knees so that your bottom is just barely touching the surface, with no weight through the bottom.', 'Tuck your pelvis under and hinge forward at the waist without letting your spine curve. Cross your arms on your chest.', 'Begin from neutral, then rotate your trunk down and away from the working side to lengthen through the bottom of the range.', 'Reverse and rotate all the way up and toward the working side, opening the chest through the full range.', 'Move slowly through the whole arc, pause at the top, and return. Do not bend to the side. Complete all reps on one side before switching.'] },
+  { name: 'Bridging (2 Up, 1 Down)', rx: '10 reps · 2 sets · alternate the down leg', log: true, video: '',
+    cues: ['Lie on your back with knees bent and feet flat, hip-width apart.', 'Engage belly button to spine and tilt your pelvis so your low back is flat on the floor.', 'Press through both heels and lift your hips up with both legs, squeezing your glutes at the top. Do not drop the pelvic tilt or core engagement.', 'At the top, lift one foot off the floor and slowly lower your hips down using just the single stance leg, keeping your pelvis level.', 'Place the foot back down, press up with both legs again, and lower on the other side. Alternate which leg does the lowering.', 'Drive from the glutes, not the low back. Do not let the pelvis drop or twist on the way down.'] },
+  { name: 'ER Pull Outs', rx: '10 reps · 2 sec hold · 2 sets', log: false, video: 'er-pull-outs.mp4',
     cues: ['Hold an elastic band with both elbows bent to 90 degrees and tucked at your sides.', 'Pull your hands apart, away from your stomach, keeping your elbows in and the 90 degree angle the whole time.', 'Stand with your back against a corner or a foam roller to keep your posture upright.', 'Return slowly with control.'] },
   { name: 'Wall Ball', rx: '30 to 60 sec · 2 sets', log: false, video: 'wall-ball.mp4',
-    cues: ['Flexed position: stand facing a wall and place a ball between your palm and the wall, arm straight out in front at shoulder height.', 'Abducted position: turn so your side is to the wall and place the ball between your palm and the wall with your arm straight out to the side at shoulder height.', 'In both positions, set your shoulder blade back and down and keep your elbow straight.', 'Use small movements from the shoulder blade to move the ball: up and down, side to side, clockwise circles, and counterclockwise circles.'] },
-  { name: 'Serratus Roll Ups with Band at Elbows', rx: '10 reps · 1 sec hold · 2 sets · daily', log: false, video: 'serratus-roll-ups.mp4',
+    cues: ['Flexed position: stand facing a wall and place a ball between your palm and the wall, arm straight out in front at shoulder height.', 'Abducted position: turn so your side is to the wall and place the ball between your palm and the wall with your arm straight out to the side at shoulder height.', 'Do not press hard into the ball. Use a light, easy pressure. If a firm ball feels like too much, switch to a soft ball and press with a loose fist instead of your open palm.', 'In both positions, set your shoulder blade back and down and keep your elbow straight.', 'Use small movements from the shoulder blade to move the ball: up and down, side to side, clockwise circles, and counterclockwise circles.'] },
+  { name: 'Serratus Roll Ups with Band at Elbows', rx: '10 reps · 1 sec hold · 2 sets', log: false, video: 'serratus-roll-ups.mp4',
     cues: ['Loop an elastic band around both arms at your elbows, not your wrists.', 'Place your forearms and hands on a wall, or on a foam roller, with your elbows bent and arms pointing up toward the ceiling.', 'Push your hands into the surface to engage your shoulder blades, then slide your arms upward.', 'Return to the start with control and repeat.'] },
   { name: 'Sassy Scaps (Right)', rx: '10 to 15 reps · 2 sets · RIGHT only', log: false, video: '',
     cues: ['Set up in a plank position with your right hand propped up on a yoga block or small step (a stack of books works too).', 'Engage your right shoulder blade and push away from the block, pressing yourself up through that shoulder.', 'As you push away, try to lift your left hand off the ground.', 'Keep your hips level and your core tight. The work comes from the right shoulder blade pushing away, not from shrugging up.'] }
 ];
+
+// --- SHOULDER SECTION (merged into rotation) -------------------------
+const shoulderIntro = '';
+const shoulderExercises = [];
 
 // --- GOALS -----------------------------------------------------------
 const goals = [
@@ -674,13 +664,10 @@ function doneCount(section) {
 function renderToday() {
   document.getElementById('client-name-hero').textContent = CLIENT_NAME;
   document.getElementById('daily-intro').textContent = dailyIntro;
-  document.getElementById('shoulder-intro').textContent = shoulderIntro;
   document.getElementById('pool-intro').textContent = poolIntro;
   document.getElementById('daily-list').innerHTML = sectionData('daily').map((ex, i) => exerciseCard('daily', i, ex)).join('');
-  document.getElementById('shoulder-list').innerHTML = sectionData('shoulder').map((ex, i) => exerciseCard('shoulder', i, ex)).join('');
   document.getElementById('pool-list').innerHTML = sectionData('pool').map((ex, i) => exerciseCard('pool', i, ex)).join('');
   updateProgress('daily');
-  updateProgress('shoulder');
   updateProgress('pool');
   document.getElementById('session-notes').value = hepLog['s-' + todayKey() + '-notes'] || '';
 }
